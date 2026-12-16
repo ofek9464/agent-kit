@@ -24,6 +24,12 @@ class SyncTests(unittest.TestCase):
     def run_sync(self, **kw):
         return sync(self.kit, self.home, **kw)
 
+    def test_alternate_spelling_of_kit_root(self):
+        # Normalizing the root must not turn a relative or Windows short path into a link.
+        self.kit = self.kit / 'skills' / '..'
+        self.assertFalse(self.run_sync()[0])
+        self.assertEqual(self.dest.read_text(), 'initial')
+
     def test_preview_and_restore(self):
         self.run_sync(preview=True)
         self.assertFalse(self.home.exists())

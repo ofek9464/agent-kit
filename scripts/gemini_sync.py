@@ -64,6 +64,9 @@ def packages(kit, home):
 
 
 def sync(kit, home, preview=False, adopt=False):
+    # Windows CI may supply an 8.3 alias such as RUNNER~1. Compare descendants
+    # against the canonical root, retaining link checks inside each package.
+    kit = kit.resolve(strict=True)
     home = home.resolve()
     manifest = checked(home, MANIFEST)
     original = contents(manifest)

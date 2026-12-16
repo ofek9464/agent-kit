@@ -238,5 +238,5 @@ Added optional Codex pre-compaction recovery hooks that save bounded session-spe
 ### 2026-12-16
 
 - Expanded retro to evaluate evidence, efficiency, permissions and outcomes across comparable sessions.
-- Added protected Gemini sync with preview, local backups, conflict detection and rollback.
+- Added protected Gemini sync with preview, local backups, conflict detection, rollback and Windows short-path support.
 - Added a source and dependency lock, Windows CI and opt-in live Codex checks.
