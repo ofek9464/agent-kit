@@ -2,6 +2,8 @@
 
 Use this reference when rewriting a Hebrew (or mixed Hebrew/English) project book, capstone, or final report so it reads as written by the students who did the work. Adapt the guidance to the authors, assignment, and existing register; chapter structure lives in [project-book-structure.md](project-book-structure.md). Never copy wording or content from a model report.
 
+For this owner’s Hebrew reports, also read [Ofek’s report voice](ofek-report-voice.md). It supplies the current calibration; this file supplies general report-writing guidance.
+
 ## Planning
 
 Use the planning and review boundary in [the main editing skill](../SKILL.md). For a substantial rewrite across chapters, read [long-document editing](long-document-editing.md) and build one compact document map before changing individual chapters. Record the through-line, each chapter's purpose, and one home for each recurring idea. Keep the agreed section skeleton unless changing it is within the authorized scope.

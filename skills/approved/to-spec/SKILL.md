@@ -5,6 +5,8 @@ description: Turn an already-settled conversation into a local implementation sp
 
 # To spec
 
+״תכתוב מפרט״ requests the workflow. ״האם צריך מפרט?״ asks for advice only.
+
 Synthesize the current conversation and relevant project evidence. Do not reopen the interview unless a missing decision prevents an accurate specification.
 
 Write the specification locally by default. Publish it to an issue tracker only when the user asks. Follow an existing project convention; otherwise use `docs/specs/<short-name>.md`.

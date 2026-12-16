@@ -1,6 +1,6 @@
 # Third-party notices
 
-The adapted `grill-with-docs`, `grilling`, and `domain-modeling` skills are based on concepts and material from Matt Pocock's `skills` repository.
+The adapted `retro`, `grill-with-docs`, `grilling`, and `domain-modeling` skills are based on concepts and material from Matt Pocock's `skills` repository.
 
 MIT License
 
@@ -49,3 +49,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+The adapted `sales-presentations` skill is based on [Louis Blythe / Apparate Sales-Skills](https://github.com/louisblythe/Sales-Skills/tree/e0f13a6eb41be22fa1f8493b148077cdd6c6654a/skills/sales-presentations), revision `e0f13a6eb41be22fa1f8493b148077cdd6c6654a`. The upstream README declares MIT licensing; no standalone LICENSE file was supplied in the inspected repository. The original instruction file and retrieval hash are retained with the skill, together with the local adaptation details in `SOURCE.md`.
+
+
+Diagram Design is based on cathrynlavery/diagram-design at revision 0cf73c3fcc56667ad91a9a04c439ac6ccfabc9d1 (MIT). The complete license and local changes are retained in skills/approved/diagram-design/LICENSE and SOURCE.md.
+
+Presentation composition guidance adapts Blisse Code's presentation-design-skill at revision 53224b199cbe14ea179fd8a4f1f87c73f5f81f90 (MIT). See academic-presentations/references/design-sources.md and presentation-design-LICENSE.txt.
+
+Frontend review guidance adapts concepts from Paul Bakaus's Impeccable at revision 4f956490f0056ae1ff5ea80372cf56e83c001d3c (Apache-2.0). See frontend-skill/SOURCE.md and impeccable-LICENSE.txt. The existing frontend LICENSE.txt remains in place.
+
+
+Anatomy is adapted from wheresryan22/anatomy at revision 1482e8469b0a9e0d8cc18ea2740a01423d29ae80 (MIT, copyright 2026 Ryan). Its full license and integration notes are retained in skills/approved/anatomy/LICENSE and SOURCE.md.

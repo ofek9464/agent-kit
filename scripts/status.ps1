@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [ValidateSet('Codex', 'Claude', 'All')][string]$Target = 'All',
+    [ValidateSet('Codex', 'Claude', 'Gemini', 'All')][string]$Target = 'All',
     [string]$ProfileRoot = $env:USERPROFILE,
     [string]$KitRoot = (Split-Path -Parent $PSScriptRoot)
 )
@@ -17,12 +17,17 @@ function Get-SkillFingerprint([string]$Path) {
 
 $skillSource = Join-Path $KitRoot 'skills/approved'
 $skills = Get-ChildItem -LiteralPath $skillSource -Directory -ErrorAction Stop
-foreach ($agentName in @('Codex', 'Claude')) {
+$agents = @('Codex', 'Claude')
+if ($Target -eq 'Gemini' -or ($Target -eq 'All' -and (Test-Path -LiteralPath (Join-Path $ProfileRoot '.gemini/config/skills')))) {
+    $agents += 'Gemini'
+}
+foreach ($agentName in $agents) {
     if ($Target -ne 'All' -and $Target -ne $agentName) { continue }
-    $folder = if ($agentName -eq 'Codex') { '.codex' } else { '.claude' }
+    $folder = '.' + $agentName.ToLowerInvariant()
     $agentRoot = Join-Path $ProfileRoot $folder
     foreach ($skill in $skills) {
-        $path = Join-Path $agentRoot "skills/$($skill.Name)"
+        $prefix = if ($agentName -eq 'Gemini') { 'config/skills' } else { 'skills' }
+        $path = Join-Path $agentRoot "$prefix/$($skill.Name)"
         $entry = Get-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue
         $status = 'Missing'
         if ($null -ne $entry) {
@@ -42,7 +47,7 @@ foreach ($agentName in @('Codex', 'Claude')) {
         [pscustomobject]@{ Agent = $agentName; Item = $skill.Name; Status = $status; Path = $path }
     }
 
-    $ruleFile = if ($agentName -eq 'Codex') { 'AGENTS.md' } else { 'CLAUDE.md' }
+    $ruleFile = if ($agentName -eq 'Codex') { 'AGENTS.md' } elseif ($agentName -eq 'Gemini') { 'GEMINI.md' } else { 'CLAUDE.md' }
     $rulePath = Join-Path $agentRoot $ruleFile
     $status = 'Missing rules'
     if (Test-Path -LiteralPath $rulePath -PathType Leaf) {
@@ -52,4 +57,14 @@ foreach ($agentName in @('Codex', 'Claude')) {
         $status = if ($blocks.Count -eq 1 -and $blocks[0].Groups[1].Value.Replace("`r`n", "`n").Trim() -ceq $expected) { 'Matching rules' } else { 'Different or missing rule block' }
     }
     [pscustomobject]@{ Agent = $agentName; Item = 'Global rules'; Status = $status; Path = $rulePath }
+    if ($agentName -eq 'Gemini') {
+        $path = Join-Path $agentRoot 'config/skills/personal-rules/SKILL.md'
+        $status = 'Missing personal rules'
+        if ((Test-Path -LiteralPath $path -PathType Leaf) -and (Test-Path -LiteralPath $rulePath -PathType Leaf)) {
+            $mirror = (Get-Content -LiteralPath $path -Raw).Replace("`r`n", "`n").Trim()
+            $body = (Get-Content -LiteralPath $rulePath -Raw).Replace("`r`n", "`n").Trim()
+            $status = if (($mirror -replace '(?s)^---\n.*?\n---\n', '').Trim() -ceq $body) { 'Matching rules' } else { 'Different personal rules' }
+        }
+        [pscustomobject]@{ Agent = $agentName; Item = 'Personal rules'; Status = $status; Path = $path }
+    }
 }

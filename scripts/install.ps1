@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [ValidateSet('Codex', 'Claude', 'All')]
+    [ValidateSet('Codex', 'Claude', 'Gemini', 'All')]
     [string]$Target = 'All',
 
     [ValidateSet('Link', 'Copy')]
@@ -18,6 +18,10 @@ if ($StatusOnly) {
     return
 }
 $ErrorActionPreference = 'Stop'
+if ($Target -eq 'Gemini') {
+    & (Join-Path $PSScriptRoot 'sync-antigravity.ps1') -ProfileRoot $ProfileRoot
+    return
+}
 $skillSource = Join-Path $kitRoot 'skills\approved'
 
 if (-not (Test-Path -LiteralPath $skillSource -PathType Container)) {

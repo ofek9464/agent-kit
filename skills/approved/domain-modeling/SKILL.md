@@ -1,11 +1,11 @@
 ---
 name: domain-modeling
-description: Sharpen project-specific terminology and record durable design decisions. Use when terms are vague or conflicting, or when editing CONTEXT.md, CONTEXT-MAP.md, or decision records.
+description: Sharpen project-specific terminology and record durable design decisions. Use when terms are vague or conflicting, or when editing GLOSSARY.md, CONTEXT.md, their maps, or decision records.
 ---
 
 # Domain modeling
 
-Treat the domain glossary as the source of truth for project-specific language. Read the relevant glossary before changing it. If `CONTEXT-MAP.md` exists, use it to find the right context.
+Treat the domain glossary as the source of truth for project-specific language. Read the relevant glossary before changing it. Follow the existing GLOSSARY.md / GLOSSARY-MAP.md or CONTEXT.md / CONTEXT-MAP.md convention. Use the matching map to find the right context. If both exist, resolve ownership from repository guidance or ask before writing. Never create a second glossary.
 
 Call out conflicts between the user's language, the glossary, and the code. Test fuzzy terms with concrete edge cases. Propose one canonical term when several words describe the same concept.
 

@@ -13,6 +13,6 @@ Find facts with the available read-only tools. Ask the user only for choices, pr
 
 After each answer, update the decision tree and ask the next frontier. Do not begin implementation during the interview.
 
-At the end, summarize settled decisions and ask for confirmation once. A calling skill can add its own results to this summary without asking again. If the user ends the interview early, report the remaining decisions without treating them as settled.
+At the end, list any unverified facts and the decisions they affect. Summarize settled decisions and ask for confirmation once. A calling skill can add its own results to this summary without asking again. If the user ends the interview early, report the remaining decisions without treating them as settled.
 
 Completion means the material decisions are settled or explicitly deferred, assumptions are visible, and the user confirms the shared understanding.

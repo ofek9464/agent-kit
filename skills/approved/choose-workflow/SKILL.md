@@ -9,9 +9,19 @@ Check at the start of an idea or project, when a need for a dedicated workflow e
 
 If material design decisions are still open, do not present them as settled or recommend specification writing as though they were. Resolve the blocking decision within the requested workflow, or recommend a suitable interview when one is needed. Nonblocking unknowns can remain explicit in a specification.
 
-Read [the framework skill list](references/catalog.md). Check it against the current session's available skills before recommending one. If a listed skill is missing, inspect its entrypoint in the agent's installed skill folder; if it is unavailable, say so and offer an available alternative.
+Route by the requested action. A concrete behavior change can go straight to `implement`. For a bug, use `diagnosing-bugs` and fix it in the same scope when requested. Session feedback goes to `retro`, diff review to `code-review`, and an interface critique to `frontend-skill`. For an approved design or a small repair, skip discovery. Neither a file count nor a topic mention justifies delegation, storage, or a full audit. A question about a workflow does not start it.
+
+Read [the framework skill list](references/catalog.md). Check it against the current session's available skills before recommending one. Respect disabled skills and distinguish missing tooling from a missing package. When extracting an existing brand, check Firecrawl CLI availability and use supplied evidence or a supported browser if needed. If a listed skill is missing, inspect its entrypoint in the agent's installed skill folder; if it is unavailable, say so and offer an available alternative.
 
 Consider installed project and plugin skills when they fit better. Use their actual descriptions and prerequisites; do not assume that a catalog entry or a familiar name proves availability.
+
+## Recovery during long tasks
+
+Use [handoff](../handoff/SKILL.md) automatically at meaningful milestones during authorized multi-stage work. It owns checkpoint timing, per-conversation storage, and continuation without an approval pause. Explicit transfer remains user-requested; do not start it from a skill question or a checkpoint save.
+
+## Presentation requests
+
+For a natural-language request to create or revise a presentation, read [automatic presentation routing](references/presentations.md) and apply the matching updated workflow within that authorization. It selects narrative and visual guidance and adds figure helpers only when useful. Do not stop at recommending a skill or ask the user to invoke it. Keep presentation questions and skill comparisons read-only.
 
 ## External skill discovery
 

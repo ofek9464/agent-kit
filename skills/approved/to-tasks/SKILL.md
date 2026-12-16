@@ -9,7 +9,7 @@ Read the agreed requirements and enough project context to identify the affected
 
 Split the work into small units that can be implemented and checked independently. Prefer a complete observable behavior over separate database, backend, and frontend tasks when those parts must work together. Keep a simple request as one task when splitting adds no value.
 
-For each task, state:
+Include the parent task reference when one is available. For each task, state:
 
 - the intended result and boundaries
 - the relevant modules or existing evidence

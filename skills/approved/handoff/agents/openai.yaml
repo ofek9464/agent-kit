@@ -1,7 +1,7 @@
 interface:
   display_name: "Handoff"
-  short_description: "Prepare work for another session or agent"
-  default_prompt: "Use $handoff to prepare this work for a fresh session."
+  short_description: "Save recovery checkpoints and prepare session handoffs"
+  default_prompt: "Use $handoff to preserve the current work in a concise checkpoint and continue the authorized task; prepare an explicit transfer only when requested."
 
 policy:
   allow_implicit_invocation: true

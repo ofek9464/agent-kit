@@ -1,0 +1,6 @@
+interface:
+  display_name: "Session retrospective"
+  short_description: "Review a selected session and propose verifiable improvements"
+  default_prompt: "Use $retro to review this conversation without making changes."
+policy:
+  allow_implicit_invocation: true

@@ -7,7 +7,7 @@ description: Reproduce and trace broken, incorrect, failing, intermittent, or sl
 
 Build one repeatable feedback loop that exposes the reported problem. Record the exact command, action, input, and observed failure.
 
-Reduce the reproduction until unrelated behavior is removed. Form one falsifiable hypothesis at a time, instrument the relevant boundary, and run the loop. Keep evidence that confirms or rejects each hypothesis. For read-only requests, use existing logs and non-mutating probes; otherwise remove your temporary instrumentation before finishing.
+Reduce the reproduction until unrelated behavior is removed. For ambiguous failures rank plausible explanations and choose a probe that differentiates them. Test one falsifiable hypothesis at a time, instrument the relevant boundary, and run the loop. Keep evidence that confirms or rejects each hypothesis. For read-only requests, use existing logs and non-mutating probes; otherwise remove your temporary instrumentation before finishing.
 
 Trace the symptom to the earliest incorrect state or decision. Explain the cause with references to the observed evidence.
 

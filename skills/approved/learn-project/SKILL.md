@@ -21,6 +21,6 @@ If the project is a Git repository, resolve the local exclusion file with `git r
 
 Maintain your knowledge notes as findings change, including removing stale material. When project documentation conflicts with implementation evidence, record the mismatch with file references. Correct it when the user has authorized documentation maintenance; otherwise report the proposed correction before editing or deleting it. Do not change unrelated project files during orientation.
 
-Only when the user requests read-only work, keep findings in the response and skip all file and Git configuration writes.
+Treat explanations, audits, reviews and report requests as read-only by default. Deliver only the requested output. Skip knowledge notes, Git exclusion changes and other incidental writes unless explicitly requested. This takes precedence over the note instructions above.
 
 Completion means the agent can explain the task-relevant system flow, identify remaining uncertainty, and trace saved claims to evidence.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Skill"
+  short_description: "Design websites and app interfaces around the brief and user tasks"
+  default_prompt: "Use $frontend-skill to design or refine this interface. Reuse the accepted direction and existing design system, plan only missing decisions, and verify the rendered result when tools are available."

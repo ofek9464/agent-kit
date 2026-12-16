@@ -1,11 +1,11 @@
 ---
 name: implement
-description: Implement an approved specification or ticket, verify it, and review the result. Start only when the user explicitly requests implementation.
+description: Implement a clear requested behavior change, approved specification or ticket, verify it, and review the result. Start only when the user explicitly requests implementation.
 ---
 
 # Implement
 
-Read the approved specification, ticket, or sufficiently clear user request and the relevant project instructions. Identify observable acceptance checks before editing; a separate specification file is optional.
+Read the approved specification, ticket, or sufficiently clear user request and the relevant project instructions. Record the starting revision and existing working-tree changes, including untracked files, when available. Identify observable acceptance checks before editing; a separate specification file is optional.
 
 Work in small verifiable units. Use the `tdd` skill when a cheap, meaningful test seam exists or the user requests test-first development. Preserve unrelated user changes.
 

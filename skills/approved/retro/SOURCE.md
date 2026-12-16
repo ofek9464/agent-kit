@@ -1,0 +1,1 @@
+Adapted from [Matt Pocock's retro](https://github.com/mattpocock/skills/tree/0cf239c83ccd814b53e8d526dd7bef0e9a49aca3/skills/engineering/retro) on 2026-12-16. MIT license in LICENSE. Uses the kit's writing-for-agents. Invocation by explicit natural-language request, scoped evidence, no log discovery, and read-only delivery are local choices.

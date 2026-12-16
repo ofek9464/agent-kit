@@ -62,16 +62,19 @@ Read the full rules for [Codex](rules/codex/AGENTS.md) or [Claude Code](rules/cl
 | `to-spec` | Turns an agreed discussion into a buildable specification |
 | `prototype` | Builds a disposable experiment to answer a design question |
 | `implement` | Builds an approved spec, tests it, and reviews the result |
-| `handoff` | Records enough state for another session or agent to continue |
 | `course-teacher` | Runs a multi-session course in a separate learning folder |
 | `codebase-teacher` | Explains an existing project or change |
 | `small-chunks` | Keeps the conversation to one user-paced step at a time |
 
 `choose-workflow` is the router. It considers useful skills at project start, when a workflow need emerges, and at phase transitions. Recommendations do not start a workflow; an existing user request can already authorize it. Supporting skills such as `domain-modeling`, `grilling`, `how`, `why`, `tdd`, and `code-review` provide reusable steps. `learn-project`, `diagnosing-bugs`, and `writing-for-agents` activate when a task matches them. `unslop` cleans up user-facing prose automatically. Ask `to-tasks` to split an agreed specification into tasks before implementation when the work needs a breakdown.
 
+[handoff](skills/approved/handoff/SKILL.md) quietly maintains per-conversation recovery checkpoints at meaningful milestones during authorized multi-stage work. It continues the active task after saving; transferring work to another session still requires a user request.
+
 [find-skills](skills/approved/find-skills/SKILL.md) adapts Vercel's external skill discovery. It checks the installed toolbox first, searches when you request external options or a concrete capability is missing, and reviews candidate instructions and supporting files before recommending one. Searching does not authorize installation; reviewed personal additions stay in Agent Kit so Codex and Claude share the same source.
 
 [academic-presentations](skills/approved/academic-presentations/SKILL.md) prepares editable coursework and project-defense decks. It asks a short discovery round, plans slide count from speaking time, and shows the sequence and designed samples before full production; it combines the host's available presentation tools.
+
+[sales-presentations](skills/approved/sales-presentations/SKILL.md) builds customer sales decks, product demos, proposals, and internal adoption pitches around buyer value, real product evidence, and a concrete next step. It uses the host presentation tools and shares editable-slide, Hebrew direction, and rendered-output verification with academic-presentations.
 
 [clear-human-editor](skills/approved/clear-human-editor/SKILL.md) edits prose while preserving meaning and evidence. It includes guidance for reader context, authorial voice, developing reasoning, long-document structure, avoiding repetition, and Hebrew/English Word layout. New formatted documents require rendering and visual inspection of every page. Recheck affected pages after local edits, and the whole document after global layout changes or when required; use the relevant document or PDF tools.
 
@@ -93,7 +96,7 @@ Use implement on the approved specification.
 Use small-chunks for the rest of this conversation.
 ```
 
-Naming a user-started skill begins its workflow. Asking `choose-workflow` only gives a recommendation and waits for approval.
+A request in natural language is enough. Asking about a skill gives advice only. For example, “תתחקר את השיחה הזאת” starts [retro](skills/approved/retro/SKILL.md) for the current conversation. “מה עושה retro?” asks for a description. The retrospective gives findings and checks without editing files or searching unrelated conversations.
 
 <details>
 <summary><h2>Technical reference for AI agents ONLY</h2></summary>
@@ -119,7 +122,15 @@ Run `scripts/install.ps1 -StatusOnly` to check installed links, copies, missing 
 
 Keep the checkout in a stable folder. Moving or deleting it breaks installed links.
 
+### Optional integrations
+
+- For Gemini and existing T3 Antigravity profiles run `./scripts/install.ps1 -Target Gemini` explicitly. It updates managed files in copies, preserves unrelated files and refreshes the personal rules mirror. Review any local edits first. Use `./scripts/status.ps1 -Target Gemini` to compare the primary Gemini installation. The standard install targets Codex and Claude. Status includes Gemini when it exists.
+- Optional local packages are maintained outside the kit. Preview targeted edits with `python scripts/update_personal_skills.py` (Python 3.10+). Check the installed versions and back up customizations. Use `--apply` to update recognized instructions with a backup, then sync Gemini. The updater does not install tools or change sandbox settings. Ruflo examples reference 3.10.13. Check Bash and each helper before use.
+- Codex recovery hooks are separate from skill installation. See [hook setup, trust and verification](skills/approved/handoff/references/codex-compaction.md). Existing installations must reference the local Python executable and this checkout's `scripts/handoff_codex_hook.py`.
+
 ### Checking changes
+
+Use Python 3.10+ with PyYAML for `python -B tests/validate_skills.py`. Run `python -B -m unittest discover -s tests` for recovery and compatibility tests and `./tests/gemini.ps1` for isolated sync tests. Check [Hebrew routing prompts](tests/routing-he.txt) in fresh sessions. A static check cannot prove which workflow a model will select.
 
 Run `tests/install.ps1` in PowerShell 7 to exercise installation and status checks in isolated temporary profiles. The fixtures remain in the printed temporary folder for inspection. Use [the workflow prompts](tests/workflow-prompts.md) for manual routing and permission checks in each agent.
 
@@ -164,3 +175,38 @@ Added a Vercel-based find-skills workflow and connected it to choose-workflow fo
 ### 2026-10-22
 
 Validated external skill discovery with independent routing and candidate-inspection checks, plus isolated installation tests for Codex and Claude. Recorded the results, standalone CLI model/authentication limitations, and remaining conversation checks in tests/find-skills-results.md.
+
+### 2026-10-31
+
+Added an adapted sales-presentations skill for buyer-focused decks, demos, and adoption pitches, with upstream provenance retained. Connected it to academic-presentations for editable slides, Hebrew reading-order checks, and inspection of the saved slide renders.
+
+
+### 2026-11-01
+
+Added Diagram Design with its upstream license, pinned source revision, and slide/Hebrew integration. Added visual composition and critique guidance shared by academic and sales presentations, and incorporated scoped interface review and polish guidance into frontend-skill. Kept existing presentation authoring tools, editability requirements, and preview boundaries.
+
+
+### 2026-11-03
+
+Added Anatomy for detailed isometric technical illustrations and interactive explainers, with its MIT license, pinned upstream revision, and scoped slide/publication integration. Verified the example build and local browser capture before linking the skill into Codex and Claude.
+
+
+### 2026-11-03
+
+Made natural-language presentation requests automatically select the updated narrative and visual workflows, with Diagram Design and Anatomy used only when the content benefits. Preserved output-format choices, existing preview boundaries, and read-only behavior for skill questions.
+
+
+### 2026-11-03
+
+Updated handoff to maintain concise project-local recovery checkpoints automatically at meaningful milestones without stopping ongoing work. Added per-conversation isolation, recovery verification, quiet continuation, and honest write-failure handling; explicit transfers remain user-requested.
+
+
+### 2026-11-03
+
+Added optional Codex pre-compaction recovery hooks that save bounded session-specific state and restore continuity after compaction or resume. Added local event tests and documented hook trust, recovery limits, and non-blocking write failures.
+
+### 2026-12-16
+
+- Added a read-only session retrospective and aligned the catalog with all 32 approved skills.
+- Updated routing, glossary support, review coverage, test doubles and source checks.
+- Added Gemini sync checks, optional personal skill fixes and Hebrew routing tests.

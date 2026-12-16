@@ -5,7 +5,7 @@ description: Build disposable code or UI to answer one design question. Start on
 
 # Prototype
 
-State the single question the prototype must answer. Choose the smallest runnable form that can answer it.
+If no design question has been settled, consider ui-design-discovery without starting an unrequested interview. State the single question the prototype must answer. Choose the smallest runnable form that can answer it.
 
 - For logic or state questions, prefer a self-contained demo with visible state and representative edge cases.
 - For interface questions, offer two or three structurally different variants when comparison would answer the question; otherwise build one.

@@ -1,6 +1,6 @@
 # Context format
 
-Use one root `CONTEXT.md` for most projects. If the repository already has `CONTEXT-MAP.md`, follow its links and update the relevant context instead.
+Follow the existing glossary and its map (GLOSSARY or CONTEXT). Use one root `CONTEXT.md` only when starting a new convention.
 
 ```md
 # Project name

@@ -5,6 +5,8 @@ description: Teach a topic across multiple sessions using a dedicated learning d
 
 # Course teacher
 
+For a new course design, check course-creator first. For an ongoing lesson, continue here. Open each URL cited during the session and verify it supports the claim. Omit unverified citations and state any material gap.
+
 Treat the learning directory as one course. If the current directory is a software project with no `MISSION.md`, establish a dedicated learning directory before writing course files. Begin useful teaching in the conversation while its location is being settled.
 
 Read [the workspace format](references/workspace-format.md). Create files lazily as learning produces them.

@@ -1,3 +1,7 @@
 .env
 *.local.json
 secrets/
+
+__pycache__/
+*.py[cod]
+.agent-handoffs/

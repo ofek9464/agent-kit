@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sales Presentations"
+  short_description: "Build visual sales decks with evidence and Hebrew QA"
+  default_prompt: "Use $sales-presentations to build an engaging buyer-focused presentation with real product evidence, a clear next step, editable slides, and rendered Hebrew and design checks."
