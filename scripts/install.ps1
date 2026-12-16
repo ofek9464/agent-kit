@@ -8,6 +8,9 @@ param(
     [string]$Mode = 'Link',
 
     [switch]$StatusOnly,
+    [switch]$Preview,
+    [switch]$Adopt,
+    [string]$Restore,
 
     [string]$ProfileRoot = $env:USERPROFILE
 )
@@ -18,8 +21,11 @@ if ($StatusOnly) {
     return
 }
 $ErrorActionPreference = 'Stop'
+if (($Preview -or $Adopt -or $Restore) -and $Target -ne 'Gemini') {
+    throw 'Use -Target Gemini for preview, adoption or restore.'
+}
 if ($Target -eq 'Gemini') {
-    & (Join-Path $PSScriptRoot 'sync-antigravity.ps1') -ProfileRoot $ProfileRoot
+    & (Join-Path $PSScriptRoot 'sync-antigravity.ps1') -ProfileRoot $ProfileRoot -Preview:$Preview -Adopt:$Adopt -Restore $Restore
     return
 }
 $skillSource = Join-Path $kitRoot 'skills\approved'

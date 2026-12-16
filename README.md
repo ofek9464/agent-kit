@@ -124,9 +124,33 @@ Keep the checkout in a stable folder. Moving or deleting it breaks installed lin
 
 ### Optional integrations
 
-- For Gemini and existing T3 Antigravity profiles run `./scripts/install.ps1 -Target Gemini` explicitly. It updates managed files in copies, preserves unrelated files and refreshes the personal rules mirror. Review any local edits first. Use `./scripts/status.ps1 -Target Gemini` to compare the primary Gemini installation. The standard install targets Codex and Claude. Status includes Gemini when it exists.
+- For Gemini and existing T3 Antigravity profiles run `./scripts/install.ps1 -Target Gemini` explicitly. Review [the sync and rollback procedure](#gemini-sync-and-recovery) first. It requires Python 3.10+ on PATH. Use `./scripts/status.ps1 -Target Gemini` to compare the primary Gemini installation. The standard install targets Codex and Claude. Status includes Gemini when it exists.
 - Optional local packages are maintained outside the kit. Preview targeted edits with `python scripts/update_personal_skills.py` (Python 3.10+). Check the installed versions and back up customizations. Use `--apply` to update recognized instructions with a backup, then sync Gemini. The updater does not install tools or change sandbox settings. Ruflo examples reference 3.10.13. Check Bash and each helper before use.
 - Codex recovery hooks are separate from skill installation. See [hook setup, trust and verification](skills/approved/handoff/references/codex-compaction.md). Existing installations must reference the local Python executable and this checkout's `scripts/handoff_codex_hook.py`.
+
+### Gemini sync and recovery
+
+1. Before the first upgrade on a PC with existing copies, use the updated sync script against the old source if available. Run `./scripts/install.ps1 -Target Gemini -Adopt` to record only matching files. A fresh install records its baseline automatically. A divergent file with no prior baseline is always a conflict.
+2. Run `./scripts/install.ps1 -Target Gemini -Preview` to inspect changes without writing. Omit `-Preview` to sync. Include `-ProfileRoot` to target a test profile.
+3. Each changed file is backed up under the selected profile's `.agent-kit/gemini/backups/<id>` before replacement. Keep this folder private. Edits and deletions since the last sync are preserved and reported. Other files still update. Compare and reconcile conflicts deliberately, then rerun. Removed packages and unrelated local files are never pruned. For linked packages edits already affect the source checkout.
+4. Preview rollback with `./scripts/install.ps1 -Target Gemini -Restore <id> -Preview`. Repeat without `-Preview` to restore originals and the previous manifest. A later edit blocks rollback. Newly created files move into the backup. Roll back in reverse order. Backups are local and retained until the owner removes them.
+
+### Verification and source tracking
+
+[skills.lock.json](skills.lock.json) records required and conditional personal helpers and documented upstream adaptations. A null revision means historical evidence was insufficient. Do not substitute today's upstream HEAD. An empty sources list means no attribution was identified in the kit. The review date covers the indicated scope. Check the source path and license before changing a pin, compare with local edits and update the package notes together. Host skills depend on the installed environment.
+
+[Agent Kit checks](.github/workflows/agent-kit.yml) runs deterministic checks on Windows for pushes, pull requests and manual runs. No account or model is needed. To verify live behavior separately, install the checkout and use an authenticated Codex CLI:
+
+```powershell
+$results = Join-Path ([IO.Path]::GetTempPath()) ('kit-eval-' + [guid]::NewGuid())
+python -B tests/live_skills.py --results $results interview teach implement retro compare about
+```
+
+If the Windows command launcher fails, retry with a normal PowerShell read without loading a profile. The optional flag `--classic-shell` requests the CLI alternative when supported. Preserve failed results in a separate output directory.
+
+Each case incurs a model call in an isolated temporary folder. Only the implementation exercise allows workspace edits. Results include the fixture answer, observed skill content from successful commands, file changes and test evidence. Use a private destination outside the repository. Raw session logs are not persisted by the harness. Review the response and task outcome manually. A missing read may reflect an unavailable tool, a truncated trace or a cached instruction. A successful read alone does not prove application.
+
+Report installation, selection, observed actions and verified results separately. Check the interview stops for answers, teaching explains the sample in one step, implementation includes a failing and passing test with a final review, retro evaluates the supplied evidence without edits and compares equivalent cases, and an informational question does not start a review. The automatic code check accepts the canonical descending sort solution. Inspect alternative solutions independently. Compare the same cases on the same model and host, including retries and failures.
 
 ### Checking changes
 
@@ -210,3 +234,9 @@ Added optional Codex pre-compaction recovery hooks that save bounded session-spe
 - Added a read-only session retrospective and aligned the catalog with all 32 approved skills.
 - Updated routing, glossary support, review coverage, test doubles and source checks.
 - Added Gemini sync checks, optional personal skill fixes and Hebrew routing tests.
+
+### 2026-12-16
+
+- Expanded retro to evaluate evidence, efficiency, permissions and outcomes across comparable sessions.
+- Added protected Gemini sync with preview, local backups, conflict detection and rollback.
+- Added a source and dependency lock, Windows CI and opt-in live Codex checks.

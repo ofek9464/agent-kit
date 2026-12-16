@@ -7,7 +7,7 @@ description: Build missing project context before substantial work; reuse verifi
 
 Build enough verified context to work safely in an existing project. Keep orientation lightweight, then investigate deeper only where the current task needs it.
 
-Reuse context already established in the current session and `.agents/knowledge/`. Do not repeat orientation that has already been completed. Refresh only the parts affected by changed code, stale evidence, or a new area of work.
+Reuse context already established in the current session and `.agents/knowledge/`. Do not repeat orientation that has already been completed. Remember the paths and relevant sections already inspected within this conversation. Refresh only affected sections after changes. Use a focused diff or content hash if freshness is unclear. Prefer a short result over repeated full file or tool output.
 
 Read applicable project instructions and repository status. Select further evidence by the task: entry points for runtime flow, build files for execution, schemas for data changes, and tests or history for the affected behavior. A small, understood edit does not require a repository tour. Read documentation for goals, terminology, past decisions, and intended behavior. Treat implementation evidence and observed runtime behavior as the source for what currently happens. Treat documentation as context, not proof.
 

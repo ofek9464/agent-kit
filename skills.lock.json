@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "skills": {
+    "academic-presentations": {
+      "required": [],
+      "conditional": {
+        "clear-human-editor": "Substantial prose revision"
+      },
+      "sources": [
+        {
+          "source": "blisse-code/presentation-design-skill",
+          "path": "skill/SKILL.md",
+          "upstream_commit": "53224b199cbe14ea179fd8a4f1f87c73f5f81f90",
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-11-01",
+          "scope": "Slide design guidance only"
+        }
+      ]
+    },
+    "anatomy": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "wheresryan22/anatomy",
+          "path": ".",
+          "upstream_commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-11-03",
+          "scope": "Illustration package"
+        }
+      ]
+    },
+    "choose-workflow": {
+      "required": [],
+      "conditional": {
+        "find-skills": "Explicit external search or concrete capability gap",
+        "handoff": "Authorized work with a recovery milestone"
+      },
+      "sources": []
+    },
+    "clear-human-editor": {
+      "required": [
+        "unslop"
+      ],
+      "conditional": {},
+      "sources": []
+    },
+    "code-review": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "codebase-teacher": {
+      "required": [
+        "how"
+      ],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "cursor/plugins",
+          "path": "pstack",
+          "upstream_commit": null,
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-12-16",
+          "scope": "Historical inspiration, exact imported path and revision unknown"
+        }
+      ]
+    },
+    "course-teacher": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "cv-editor": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "diagnosing-bugs": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "diagram-design": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "cathrynlavery/diagram-design",
+          "path": "skills/diagram-design",
+          "upstream_commit": "0cf73c3fcc56667ad91a9a04c439ac6ccfabc9d1",
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-11-01",
+          "scope": "Diagram package"
+        }
+      ]
+    },
+    "domain-modeling": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "mattpocock/skills",
+          "path": "skills/engineering/domain-modeling",
+          "upstream_commit": null,
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-12-16",
+          "scope": "Historical adaptation, imported revision unknown"
+        }
+      ]
+    },
+    "find-skills": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "vercel-labs/skills",
+          "path": "skills/find-skills",
+          "upstream_commit": null,
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-12-16",
+          "scope": "Historical adaptation, imported revision unknown"
+        }
+      ]
+    },
+    "firecrawl-website-design-clone": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "firecrawl/firecrawl-workflows",
+          "path": "skills/firecrawl-website-design-clone",
+          "upstream_commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+          "license": "ISC",
+          "locally_modified": true,
+          "last_reviewed": "2026-10-30",
+          "scope": "Brand extraction package"
+        }
+      ]
+    },
+    "frontend-skill": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "pbakaus/impeccable",
+          "path": ".agents/skills/impeccable",
+          "upstream_commit": "4f956490f0056ae1ff5ea80372cf56e83c001d3c",
+          "license": "Apache-2.0",
+          "locally_modified": true,
+          "last_reviewed": "2026-11-01",
+          "scope": "Review guidance only, original frontend package source not recorded"
+        }
+      ]
+    },
+    "grill-me": {
+      "required": [
+        "grilling"
+      ],
+      "conditional": {},
+      "sources": []
+    },
+    "grill-with-docs": {
+      "required": [
+        "grilling",
+        "domain-modeling"
+      ],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "mattpocock/skills",
+          "path": "skills/engineering/grill-with-docs",
+          "upstream_commit": null,
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-12-16",
+          "scope": "Historical adaptation, imported revision unknown"
+        }
+      ]
+    },
+    "grilling": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "mattpocock/skills",
+          "path": "skills/productivity/grilling",
+          "upstream_commit": null,
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-12-16",
+          "scope": "Historical adaptation, imported revision unknown"
+        }
+      ]
+    },
+    "handoff": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "how": {
+      "required": [],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "cursor/plugins",
+          "path": "pstack",
+          "upstream_commit": null,
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-12-16",
+          "scope": "Historical inspiration, exact imported path and revision unknown"
+        }
+      ]
+    },
+    "implement": {
+      "required": [
+        "code-review"
+      ],
+      "conditional": {
+        "tdd": "Requested or meaningful inexpensive test"
+      },
+      "sources": []
+    },
+    "learn-project": {
+      "required": [],
+      "conditional": {
+        "how": "Trace runtime flow",
+        "domain-modeling": "Resolve domain terms",
+        "writing-for-agents": "Writing knowledge notes"
+      },
+      "sources": []
+    },
+    "prototype": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "retro": {
+      "required": [],
+      "conditional": {
+        "writing-for-agents": "Recommending instruction changes"
+      },
+      "sources": [
+        {
+          "source": "mattpocock/skills",
+          "path": "skills/engineering/retro",
+          "upstream_commit": "0cf239c83ccd814b53e8d526dd7bef0e9a49aca3",
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-12-16",
+          "scope": "Session review guidance"
+        }
+      ]
+    },
+    "sales-presentations": {
+      "required": [
+        "academic-presentations"
+      ],
+      "conditional": {},
+      "sources": [
+        {
+          "source": "louisblythe/Sales-Skills",
+          "path": "skills/sales-presentations",
+          "upstream_commit": "e0f13a6eb41be22fa1f8493b148077cdd6c6654a",
+          "license": "MIT",
+          "locally_modified": true,
+          "last_reviewed": "2026-10-31",
+          "scope": "Sales playbook, license declared in upstream README"
+        }
+      ]
+    },
+    "small-chunks": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "tdd": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "to-spec": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "to-tasks": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "ui-design-discovery": {
+      "required": [],
+      "conditional": {
+        "grill-with-docs": "Available design interview workflow"
+      },
+      "sources": []
+    },
+    "unslop": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    },
+    "why": {
+      "required": [],
+      "conditional": {
+        "how": "Runtime tracing needed"
+      },
+      "sources": []
+    },
+    "writing-for-agents": {
+      "required": [],
+      "conditional": {},
+      "sources": []
+    }
+  }
+}

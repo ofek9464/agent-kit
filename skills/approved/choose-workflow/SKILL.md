@@ -11,6 +11,8 @@ If material design decisions are still open, do not present them as settled or r
 
 Route by the requested action. A concrete behavior change can go straight to `implement`. For a bug, use `diagnosing-bugs` and fix it in the same scope when requested. Session feedback goes to `retro`, diff review to `code-review`, and an interface critique to `frontend-skill`. For an approved design or a small repair, skip discovery. Neither a file count nor a topic mention justifies delegation, storage, or a full audit. A question about a workflow does not start it.
 
+Reuse the verified catalog and skill reads for the session. Refresh only changed or uncertain branches after a host or installation change. For each active workflow track which required helpers were actually read and applied, which are conditional and which are unavailable. A skill name in a plan is insufficient evidence of execution.
+
 Read [the framework skill list](references/catalog.md). Check it against the current session's available skills before recommending one. Respect disabled skills and distinguish missing tooling from a missing package. When extracting an existing brand, check Firecrawl CLI availability and use supplied evidence or a supported browser if needed. If a listed skill is missing, inspect its entrypoint in the agent's installed skill folder; if it is unavailable, say so and offer an available alternative.
 
 Consider installed project and plugin skills when they fit better. Use their actual descriptions and prerequisites; do not assume that a catalog entry or a familiar name proves availability.

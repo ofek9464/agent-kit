@@ -65,5 +65,63 @@ class Skills(unittest.TestCase):
                 self.assertIn(phrase, read(PACKAGES[name] / 'SKILL.md'), name)
 
 
+    def test_lock(self):
+        import json
+        from datetime import date
+        lock = json.loads(read(KIT / 'skills.lock.json'))
+        self.assertEqual(lock['version'], 1)
+        skills = lock['skills']
+        self.assertEqual(skills.keys(), PACKAGES.keys())
+        notices = read(KIT / 'THIRD_PARTY_NOTICES.md')
+        for name, item in skills.items():
+            folder = PACKAGES[name]
+            doc = read(folder / 'SKILL.md')
+            helpers = item['required'] + list(item['conditional'])
+            self.assertEqual(len(helpers), len(set(helpers)))
+            for helper in helpers:
+                self.assertIn(helper, skills, name)
+                self.assertNotEqual(helper, name)
+                self.assertIn(helper, doc, name)
+            for reason in item['conditional'].values():
+                self.assertTrue(reason.strip())
+            local = [f for f in [folder/'SOURCE.md', folder/'references/design-sources.md'] if f.exists()]
+            if local or f'`{name}`' in notices:
+                self.assertTrue(item['sources'], name)
+            for source in item['sources']:
+                date.fromisoformat(source['last_reviewed'])
+                self.assertRegex(source['source'], r'^[\w.-]+/[\w.-]+$')
+                self.assertTrue(source['license'] and source['path'] and source['scope'])
+                self.assertIsInstance(source['locally_modified'], bool)
+                rev = source['upstream_commit']
+                if rev is None:
+                    self.assertIn('unknown', source['scope'])
+                else:
+                    self.assertRegex(rev, r'^[0-9a-f]{40}$')
+                    self.assertTrue(any(rev in read(f) and source['source'] in read(f) for f in local), name)
+        catalog = read(PACKAGES['choose-workflow'] / 'references/catalog.md')
+        for line in catalog.splitlines():
+            if 'uses ' not in line or not line.startswith('| ['):
+                continue
+            parent, *linked = re.findall(r'\[([\w-]+)\]\(\.\./\.\./[\w-]+/SKILL.md\)', line)
+            if linked:
+                self.assertCountEqual(linked, skills[parent]['required'] + list(skills[parent]['conditional']), parent)
+        for parent, helper in [('sales-presentations', 'academic-presentations'),
+                               ('implement', 'code-review'), ('clear-human-editor', 'unslop')]:
+            self.assertIn(helper, skills[parent]['required'])
+        for root in skills:
+            def visit(name, path):
+                self.assertNotIn(name, path)
+                for dep in skills[name]['required']:
+                    visit(dep, path+[name])
+            visit(root, [])
+
+    def test_retro_contract(self):
+        body = read(PACKAGES['retro'] / 'SKILL.md')
+        for text in ['Efficiency', 'Authority', 'Skills', 'Results', 'confirmed defect',
+                     'risk', 'improvement', 'verified outcome', 'comparable baseline']:
+            self.assertIn(text, body)
+
+
+
 if __name__ == '__main__':
     unittest.main()

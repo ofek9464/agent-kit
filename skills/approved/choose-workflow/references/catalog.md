@@ -34,7 +34,7 @@ This is the maintained list of approved Agent Kit skills. On-request skills star
 | [how](../../how/SKILL.md) | Trace a code or data flow with file evidence | Supporting; explanation requests |
 | [why](../../why/SKILL.md) | Explain past design choices using history and evidence | Supporting; questions about decisions |
 | [tdd](../../tdd/SKILL.md) | Develop behavior through a meaningful failing test | Supporting; TDD requests or suitable regression tests |
-| [retro](../../retro/SKILL.md) | Review an agent session and propose improvements without edits | On request |
+| [retro](../../retro/SKILL.md) | Audit session evidence, permissions, efficiency and outcomes without edits | On request |
 | [code-review](../../code-review/SKILL.md) | Check a diff against the request and project standards | Supporting; review requests |
 
 External capabilities vary by host. Check availability first. Use `course-creator` for designing a course and `course-teacher` for an ongoing lesson. Prefer `create-2color-3d-models` for two-color printing and `create-3d-model` for general Blender assets. Use `how` for source flow. Packaged artifacts require different tools.

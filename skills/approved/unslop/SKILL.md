@@ -7,7 +7,7 @@ description: Remove stock AI phrasing from user-facing prose, including Hebrew a
 
 Before sending user-facing prose or edited text, revise it once:
 
-1. State the result directly.
+1. State the result directly. In progress updates, lead with what changed for the reader. Skip repeated plans and routine tool details.
 2. Replace inflated or vague wording with concrete language.
 3. Remove filler, canned transitions, needless summaries, and promotional tone.
 4. Prefer active voice, short sentences, and ordinary words.

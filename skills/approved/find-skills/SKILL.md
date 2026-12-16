@@ -42,4 +42,6 @@ npx skills add owner/repo --skill skill-name -a codex
 
 Check current CLI help for target-agent and scope options. Global installation, updates, removals, and extra agents require corresponding scope in the user's request. Review files at a recorded upstream revision and install from that revision when supported; otherwise compare the installed contents against what was reviewed before applying the skill.
 
+For Agent Kit imports update skills.lock.json with the source repository, upstream path, immutable revision when known, license, review date, and local adaptation status. Retain attribution and record the basis for any unknown revision. Compare new upstream versions with the recorded source before integrating them.
+
 Verify the resulting files and host links, report the installed location and any remaining setup, and resume the original authorized task when possible. Do not claim that installation alone gives access to external services or proves the skill works. Completion for discovery is a reviewed recommendation or an honest no-match result; completion for installation includes checking the installed artifact.
